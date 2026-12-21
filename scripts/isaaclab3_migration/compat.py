@@ -30,6 +30,9 @@ def adapt(path: Path) -> str:
                         "from isaaclab.app import launch_simulation\nfrom isaaclab_tasks.utils import load_cfg_from_registry")
     text = text.replace("from isaaclab_tasks.utils import launch_simulation",
                         "from isaaclab.app import launch_simulation")
+    if path.name == "hf_terrains.py":
+        text = text.replace("convert_height_field_to_mesh, height_field_to_mesh",
+                            "convert_height_field_to_mesh\nfrom compat import legacy_height_field as height_field_to_mesh")
     if path.name == "runtime.py":
         text = text.replace("from isaaclab_tasks.utils import add_launcher_args, setup_preset_cli",
                             "from isaaclab.app import add_launcher_args\nfrom isaaclab_tasks.utils import setup_preset_cli")
@@ -69,3 +72,26 @@ class ProjectFinder(MetaPathFinder):
 def install():
     sys.path[:0] = [str(SOURCE), str(RUNNERS), str(CHECKS)]
     sys.meta_path.insert(0, ProjectFinder())
+
+
+def legacy_height_field(func):
+    """Preserve the beta center and central 2 m maximum, including grid padding."""
+    from functools import wraps
+    import numpy as np
+    from isaaclab.terrains.height_field.utils import height_field_to_mesh
+
+    @wraps(func)
+    def generate(difficulty, cfg):
+        scale = cfg.horizontal_scale
+        pad = int(cfg.border_width / scale) + 1
+        x, y = (side * 0.5 for side in cfg.size)
+        bounds = [slice(int((c - 1) / scale) - pad, int((c + 1) / scale) - pad) for c in (x, y)]
+
+        def with_origin(difficulty, cfg):
+            heights = func(difficulty, cfg)
+            z = np.max(heights[tuple(bounds)]) * cfg.vertical_scale
+            return heights, np.array([x - pad * scale, y - pad * scale, z])
+
+        return height_field_to_mesh(with_origin)(difficulty, cfg)
+
+    return generate
