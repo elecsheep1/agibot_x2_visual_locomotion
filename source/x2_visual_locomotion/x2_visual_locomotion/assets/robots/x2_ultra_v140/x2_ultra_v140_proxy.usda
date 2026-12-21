@@ -1,0 +1,301 @@
+#usda 1.0
+(
+    defaultPrim = "Robot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Robot" (
+    prepend references = @x2_ultra_v140.usda@
+)
+{
+    over "Geometry"
+    {
+        over "pelvis"
+        {
+            over "left_hip_pitch_link"
+            {
+                over "left_hip_roll_link"
+                {
+                    over "left_hip_yaw_link"
+                    {
+                        over "left_knee_link"
+                        {
+                            over "left_ankle_pitch_link"
+                            {
+                                over "left_ankle_roll_link"
+                                {
+                                    over "left_ankle_roll_link_1" (
+                                        instanceable = false
+                                    )
+                                    {
+                                        over "left_ankle_roll_link"
+                                        {
+                                            bool physics:collisionEnabled = 0
+                                        }
+                                    }
+
+                                    def Cube "ContactProxy_0" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                    )
+                                    {
+                                        float physxCollision:contactOffset = 0.002
+                                        float physxCollision:restOffset = 0
+                                        uniform token purpose = "guide"
+                                        double size = 2
+                                        float3 xformOp:scale = (0.037092637, 0.063261226, 0.05312797)
+                                        double3 xformOp:translate = (-0.033354539424180984, -5.960464477539063e-8, -0.020627977326512337)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                    }
+
+                                    def Cube "ContactProxy_1" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                    )
+                                    {
+                                        float physxCollision:contactOffset = 0.002
+                                        float physxCollision:restOffset = 0
+                                        uniform token purpose = "guide"
+                                        double size = 2
+                                        float3 xformOp:scale = (0.037092637, 0.06418322, 0.0429334)
+                                        double3 xformOp:translate = (0.039830733090639114, 0.000010110437870025635, -0.03093338944017887)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                    }
+
+                                    def Cube "ContactProxy_2" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                    )
+                                    {
+                                        float physxCollision:contactOffset = 0.002
+                                        float physxCollision:restOffset = 0
+                                        uniform token purpose = "guide"
+                                        double size = 2
+                                        float3 xformOp:scale = (0.037092637, 0.06502133, 0.02918597)
+                                        double3 xformOp:translate = (0.11301600560545921, 0.000013355165719985962, -0.0446841511875391)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "right_hip_pitch_link"
+            {
+                over "right_hip_roll_link"
+                {
+                    over "right_hip_yaw_link"
+                    {
+                        over "right_knee_link"
+                        {
+                            over "right_ankle_pitch_link"
+                            {
+                                over "right_ankle_roll_link"
+                                {
+                                    over "right_ankle_roll_link_1" (
+                                        instanceable = false
+                                    )
+                                    {
+                                        over "right_ankle_roll_link"
+                                        {
+                                            bool physics:collisionEnabled = 0
+                                        }
+                                    }
+
+                                    def Cube "ContactProxy_0" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                    )
+                                    {
+                                        float physxCollision:contactOffset = 0.002
+                                        float physxCollision:restOffset = 0
+                                        uniform token purpose = "guide"
+                                        double size = 2
+                                        float3 xformOp:scale = (0.037092637, 0.063261226, 0.053127978)
+                                        double3 xformOp:translate = (-0.03335456922650337, -5.960464477539063e-8, -0.02062796987593174)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                    }
+
+                                    def Cube "ContactProxy_1" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                    )
+                                    {
+                                        float physxCollision:contactOffset = 0.002
+                                        float physxCollision:restOffset = 0
+                                        uniform token purpose = "guide"
+                                        double size = 2
+                                        float3 xformOp:scale = (0.037092637, 0.06418322, 0.042933404)
+                                        double3 xformOp:translate = (0.03983070328831673, 0.000010110437870025635, -0.030933415051549673)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                    }
+
+                                    def Cube "ContactProxy_2" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                    )
+                                    {
+                                        float physxCollision:contactOffset = 0.002
+                                        float physxCollision:restOffset = 0
+                                        uniform token purpose = "guide"
+                                        double size = 2
+                                        float3 xformOp:scale = (0.037092637, 0.06502133, 0.029185966)
+                                        double3 xformOp:translate = (0.11301597580313683, 0.000013355165719985962, -0.044684192165732384)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "waist_yaw_link"
+            {
+                over "waist_pitch_link"
+                {
+                    over "torso_link"
+                    {
+                        over "left_shoulder_pitch_link"
+                        {
+                            over "left_shoulder_roll_link"
+                            {
+                                over "left_shoulder_yaw_link"
+                                {
+                                    over "left_elbow_link"
+                                    {
+                                        over "left_wrist_yaw_link"
+                                        {
+                                            over "left_wrist_pitch_link"
+                                            {
+                                                over "left_wrist_roll_link"
+                                                {
+                                                    over "left_wrist_roll_link_1" (
+                                                        instanceable = false
+                                                    )
+                                                    {
+                                                        over "left_wrist_roll_link"
+                                                        {
+                                                            bool physics:collisionEnabled = 0
+                                                        }
+                                                    }
+
+                                                    def Cube "ContactProxy_0" (
+                                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                                    )
+                                                    {
+                                                        float physxCollision:contactOffset = 0.002
+                                                        float physxCollision:restOffset = 0
+                                                        uniform token purpose = "guide"
+                                                        double size = 2
+                                                        float3 xformOp:scale = (0.0457201, 0.031525627, 0.03460126)
+                                                        double3 xformOp:translate = (0.010154236108064651, -0.013845493085682392, -0.15560049253205457)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                                    }
+
+                                                    def Cube "ContactProxy_1" (
+                                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                                    )
+                                                    {
+                                                        float physxCollision:contactOffset = 0.002
+                                                        float physxCollision:restOffset = 0
+                                                        uniform token purpose = "guide"
+                                                        double size = 2
+                                                        float3 xformOp:scale = (0.04489561, 0.035818458, 0.03460126)
+                                                        double3 xformOp:translate = (0.010584648698568344, -0.009172644466161728, -0.08739797584712505)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                                    }
+
+                                                    def Cube "ContactProxy_2" (
+                                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                                    )
+                                                    {
+                                                        float physxCollision:contactOffset = 0.002
+                                                        float physxCollision:restOffset = 0
+                                                        uniform token purpose = "guide"
+                                                        double size = 2
+                                                        float3 xformOp:scale = (0.04235001, 0.026440652, 0.03460126)
+                                                        double3 xformOp:translate = (-0.002149997279047966, 0.00008954480290412903, -0.01919545916219552)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        over "right_shoulder_pitch_link"
+                        {
+                            over "right_shoulder_roll_link"
+                            {
+                                over "right_shoulder_yaw_link"
+                                {
+                                    over "right_elbow_link"
+                                    {
+                                        over "right_wrist_yaw_link"
+                                        {
+                                            over "right_wrist_pitch_link"
+                                            {
+                                                over "right_wrist_roll_link"
+                                                {
+                                                    over "right_wrist_roll_link_1" (
+                                                        instanceable = false
+                                                    )
+                                                    {
+                                                        over "right_wrist_roll_link"
+                                                        {
+                                                            bool physics:collisionEnabled = 0
+                                                        }
+                                                    }
+
+                                                    def Cube "ContactProxy_0" (
+                                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                                    )
+                                                    {
+                                                        float physxCollision:contactOffset = 0.002
+                                                        float physxCollision:restOffset = 0
+                                                        uniform token purpose = "guide"
+                                                        double size = 2
+                                                        float3 xformOp:scale = (0.04571974, 0.031533014, 0.03460466)
+                                                        double3 xformOp:translate = (0.010413363575935364, 0.01370170060545206, -0.15561750469108424)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                                    }
+
+                                                    def Cube "ContactProxy_1" (
+                                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                                    )
+                                                    {
+                                                        float physxCollision:contactOffset = 0.002
+                                                        float physxCollision:restOffset = 0
+                                                        uniform token purpose = "guide"
+                                                        double size = 2
+                                                        float3 xformOp:scale = (0.04486797, 0.035824653, 0.03460466)
+                                                        double3 xformOp:translate = (0.010822324082255363, 0.00901641696691513, -0.08740818314254284)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                                    }
+
+                                                    def Cube "ContactProxy_2" (
+                                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                                                    )
+                                                    {
+                                                        float physxCollision:contactOffset = 0.002
+                                                        float physxCollision:restOffset = 0
+                                                        uniform token purpose = "guide"
+                                                        double size = 2
+                                                        float3 xformOp:scale = (0.04235002, 0.026434038, 0.03460466)
+                                                        double3 xformOp:translate = (-0.002149997279047966, -0.00023293867707252502, -0.019198861594001457)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

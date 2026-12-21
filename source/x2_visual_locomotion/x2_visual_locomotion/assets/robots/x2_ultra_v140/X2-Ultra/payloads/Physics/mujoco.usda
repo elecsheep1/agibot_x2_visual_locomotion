@@ -1,0 +1,860 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    defaultPrim = "tn__X2Ultra_qA"
+    doc = """Generated from Composed Stage of root layer /tmp/tmp0olzptvy/X2-Ultra.usdc
+
+
+Generated from Composed Stage of root layer X2-Ultra.usdc
+
+
+Generated from Composed Stage of root layer X2-Ultra.usd
+
+
+Generated from Composed Stage of root layer base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "tn__X2Ultra_qA"
+{
+    over "Physics"
+    {
+        def MjcActuator "left_hip_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_hip_pitch_joint>
+        }
+
+        def MjcActuator "left_hip_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_hip_roll_joint>
+        }
+
+        def MjcActuator "left_hip_yaw_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_hip_yaw_joint>
+        }
+
+        def MjcActuator "left_knee_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_knee_joint>
+        }
+
+        def MjcActuator "left_ankle_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 60
+            uniform double mjc:forceRange:min = -60
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_ankle_pitch_joint>
+        }
+
+        def MjcActuator "left_ankle_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_ankle_roll_joint>
+        }
+
+        def MjcActuator "right_hip_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_hip_pitch_joint>
+        }
+
+        def MjcActuator "right_hip_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_hip_roll_joint>
+        }
+
+        def MjcActuator "right_hip_yaw_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_hip_yaw_joint>
+        }
+
+        def MjcActuator "right_knee_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_knee_joint>
+        }
+
+        def MjcActuator "right_ankle_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 60
+            uniform double mjc:forceRange:min = -60
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_ankle_pitch_joint>
+        }
+
+        def MjcActuator "right_ankle_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_ankle_roll_joint>
+        }
+
+        def MjcActuator "waist_yaw_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 120
+            uniform double mjc:forceRange:min = -120
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/waist_yaw_joint>
+        }
+
+        def MjcActuator "waist_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/waist_pitch_joint>
+        }
+
+        def MjcActuator "waist_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/waist_roll_joint>
+        }
+
+        def MjcActuator "head_yaw_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 3.1312499046325684
+            uniform double mjc:forceRange:min = -3.1312499046325684
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/head_yaw_joint>
+        }
+
+        def MjcActuator "head_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 2
+            uniform double mjc:forceRange:min = -2
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/head_pitch_joint>
+        }
+
+        def MjcActuator "left_shoulder_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 60
+            uniform double mjc:forceRange:min = -60
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_shoulder_pitch_joint>
+        }
+
+        def MjcActuator "left_shoulder_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 60
+            uniform double mjc:forceRange:min = -60
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_shoulder_roll_joint>
+        }
+
+        def MjcActuator "left_shoulder_yaw_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_shoulder_yaw_joint>
+        }
+
+        def MjcActuator "left_elbow_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_elbow_joint>
+        }
+
+        def MjcActuator "left_wrist_yaw_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_wrist_yaw_joint>
+        }
+
+        def MjcActuator "left_wrist_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 6
+            uniform double mjc:forceRange:min = -6
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_wrist_pitch_joint>
+        }
+
+        def MjcActuator "left_wrist_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 6
+            uniform double mjc:forceRange:min = -6
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/left_wrist_roll_joint>
+        }
+
+        def MjcActuator "right_shoulder_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 60
+            uniform double mjc:forceRange:min = -60
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_shoulder_pitch_joint>
+        }
+
+        def MjcActuator "right_shoulder_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 60
+            uniform double mjc:forceRange:min = -60
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_shoulder_roll_joint>
+        }
+
+        def MjcActuator "right_shoulder_yaw_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_shoulder_yaw_joint>
+        }
+
+        def MjcActuator "right_elbow_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_elbow_joint>
+        }
+
+        def MjcActuator "right_wrist_yaw_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 36
+            uniform double mjc:forceRange:min = -36
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_wrist_yaw_joint>
+        }
+
+        def MjcActuator "right_wrist_pitch_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 6
+            uniform double mjc:forceRange:min = -6
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_wrist_pitch_joint>
+        }
+
+        def MjcActuator "right_wrist_roll_joint_actuator"
+        {
+            uniform double mjc:forceRange:max = 6
+            uniform double mjc:forceRange:min = -6
+            custom rel mjc:target
+            prepend rel mjc:target = </tn__X2Ultra_qA/Physics/right_wrist_roll_joint>
+        }
+
+        over "left_hip_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_hip_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "waist_yaw_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_hip_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_hip_yaw_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_knee_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_ankle_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_ankle_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_hip_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_hip_yaw_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_knee_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_ankle_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_ankle_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "waist_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "waist_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "head_yaw_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_shoulder_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_shoulder_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "head_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_shoulder_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_shoulder_yaw_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_elbow_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_wrist_yaw_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_wrist_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "left_wrist_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_shoulder_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_shoulder_yaw_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_elbow_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_wrist_yaw_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_wrist_pitch_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+
+        over "right_wrist_roll_joint" (
+            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "pelvis"
+        {
+            over "left_hip_pitch_link"
+            {
+                over "left_hip_roll_link"
+                {
+                    over "left_hip_yaw_link"
+                    {
+                        over "left_knee_link"
+                        {
+                            over "left_ankle_pitch_link"
+                            {
+                                over "left_ankle_roll_link"
+                                {
+                                    over "left_ankle_roll_link"
+                                    {
+                                    }
+
+                                    over "left_ankle_roll_link_1"
+                                    {
+                                    }
+                                }
+
+                                over "left_ankle_pitch_link"
+                                {
+                                }
+
+                                over "left_ankle_pitch_link_1"
+                                {
+                                }
+                            }
+
+                            over "left_knee_link"
+                            {
+                            }
+
+                            over "left_knee_link_1"
+                            {
+                            }
+                        }
+
+                        over "left_hip_yaw_link"
+                        {
+                        }
+
+                        over "left_hip_yaw_link_1"
+                        {
+                        }
+                    }
+
+                    over "left_hip_roll_link"
+                    {
+                    }
+
+                    over "left_hip_roll_link_1"
+                    {
+                    }
+                }
+
+                over "left_hip_pitch_link"
+                {
+                }
+
+                over "left_hip_pitch_link_1"
+                {
+                }
+            }
+
+            over "right_hip_pitch_link"
+            {
+                over "right_hip_roll_link"
+                {
+                    over "right_hip_yaw_link"
+                    {
+                        over "right_knee_link"
+                        {
+                            over "right_ankle_pitch_link"
+                            {
+                                over "right_ankle_roll_link"
+                                {
+                                    over "right_ankle_roll_link"
+                                    {
+                                    }
+
+                                    over "right_ankle_roll_link_1"
+                                    {
+                                    }
+                                }
+
+                                over "right_ankle_pitch_link"
+                                {
+                                }
+
+                                over "right_ankle_pitch_link_1"
+                                {
+                                }
+                            }
+
+                            over "right_knee_link"
+                            {
+                            }
+
+                            over "right_knee_link_1"
+                            {
+                            }
+                        }
+
+                        over "right_hip_yaw_link"
+                        {
+                        }
+
+                        over "right_hip_yaw_link_1"
+                        {
+                        }
+                    }
+
+                    over "right_hip_roll_link"
+                    {
+                    }
+
+                    over "right_hip_roll_link_1"
+                    {
+                    }
+                }
+
+                over "right_hip_pitch_link"
+                {
+                }
+
+                over "right_hip_pitch_link_1"
+                {
+                }
+            }
+
+            over "waist_yaw_link"
+            {
+                over "waist_pitch_link"
+                {
+                    over "torso_link"
+                    {
+                        over "head_yaw_link"
+                        {
+                            over "head_pitch_link"
+                            {
+                                over "head_pitch_link"
+                                {
+                                }
+
+                                over "rgbd_head_front_link"
+                                {
+                                }
+
+                                over "stereo_head_front_link"
+                                {
+                                }
+
+                                over "rgb_head_rear_link"
+                                {
+                                }
+
+                                over "rgb_head_center_link"
+                                {
+                                }
+
+                                over "head_pitch_link_1"
+                                {
+                                }
+                            }
+
+                            over "head_yaw_link"
+                            {
+                            }
+
+                            over "head_yaw_link_1"
+                            {
+                            }
+                        }
+
+                        over "left_shoulder_pitch_link"
+                        {
+                            over "left_shoulder_roll_link"
+                            {
+                                over "left_shoulder_yaw_link"
+                                {
+                                    over "left_elbow_link"
+                                    {
+                                        over "left_wrist_yaw_link"
+                                        {
+                                            over "left_wrist_pitch_link"
+                                            {
+                                                over "left_wrist_roll_link"
+                                                {
+                                                    over "left_wrist_roll_link"
+                                                    {
+                                                    }
+
+                                                    over "left_wrist_roll_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "left_wrist_pitch_link"
+                                                {
+                                                }
+
+                                                over "left_wrist_pitch_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "left_wrist_yaw_link"
+                                            {
+                                            }
+
+                                            over "left_wrist_yaw_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "left_elbow_link"
+                                        {
+                                        }
+
+                                        over "left_elbow_link_1"
+                                        {
+                                        }
+                                    }
+
+                                    over "left_shoulder_yaw_link"
+                                    {
+                                    }
+
+                                    over "left_shoulder_yaw_link_1"
+                                    {
+                                    }
+                                }
+
+                                over "left_shoulder_roll_link"
+                                {
+                                }
+
+                                over "left_shoulder_roll_link_1"
+                                {
+                                }
+                            }
+
+                            over "left_shoulder_pitch_link"
+                            {
+                            }
+
+                            over "left_shoulder_pitch_link_1"
+                            {
+                            }
+                        }
+
+                        over "right_shoulder_pitch_link"
+                        {
+                            over "right_shoulder_roll_link"
+                            {
+                                over "right_shoulder_yaw_link"
+                                {
+                                    over "right_elbow_link"
+                                    {
+                                        over "right_wrist_yaw_link"
+                                        {
+                                            over "right_wrist_pitch_link"
+                                            {
+                                                over "right_wrist_roll_link"
+                                                {
+                                                    over "right_wrist_roll_link"
+                                                    {
+                                                    }
+
+                                                    over "right_wrist_roll_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "right_wrist_pitch_link"
+                                                {
+                                                }
+
+                                                over "right_wrist_pitch_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "right_wrist_yaw_link"
+                                            {
+                                            }
+
+                                            over "right_wrist_yaw_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "right_elbow_link"
+                                        {
+                                        }
+
+                                        over "right_elbow_link_1"
+                                        {
+                                        }
+                                    }
+
+                                    over "right_shoulder_yaw_link"
+                                    {
+                                    }
+
+                                    over "right_shoulder_yaw_link_1"
+                                    {
+                                    }
+                                }
+
+                                over "right_shoulder_roll_link"
+                                {
+                                }
+
+                                over "right_shoulder_roll_link_1"
+                                {
+                                }
+                            }
+
+                            over "right_shoulder_pitch_link"
+                            {
+                            }
+
+                            over "right_shoulder_pitch_link_1"
+                            {
+                            }
+                        }
+
+                        over "torso_link"
+                        {
+                        }
+
+                        over "agibot"
+                        {
+                        }
+
+                        over "imu_in_torso_link"
+                        {
+                        }
+
+                        over "lidar_chest_front_link"
+                        {
+                        }
+
+                        over "torso_link_1"
+                        {
+                        }
+                    }
+
+                    over "waist_pitch_link"
+                    {
+                    }
+
+                    over "waist_pitch_link_1"
+                    {
+                    }
+                }
+
+                over "waist_yaw_link"
+                {
+                }
+
+                over "waist_yaw_link_1"
+                {
+                }
+            }
+
+            over "pelvis"
+            {
+            }
+
+            over "imu_in_pelvis_link"
+            {
+            }
+
+            over "pelvis_1"
+            {
+            }
+        }
+    }
+
+    over "Materials"
+    {
+    }
+
+    over "VisualMaterials"
+    {
+    }
+}
+

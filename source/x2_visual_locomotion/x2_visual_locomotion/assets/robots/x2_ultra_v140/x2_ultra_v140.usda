@@ -1,0 +1,249 @@
+#usda 1.0
+(
+    defaultPrim = "Robot"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Robot" (
+    prepend references = @X2-Ultra/X2-Ultra.usda@</tn__X2Ultra_qA>
+)
+{
+    over "Geometry"
+    {
+        over "pelvis" (
+            prepend apiSchemas = ["PhysxContactReportAPI", "PhysicsFilteredPairsAPI"]
+        )
+        {
+            prepend rel physics:filteredPairs = [
+                </Robot/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link>,
+                </Robot/Geometry/pelvis/right_hip_pitch_link/right_hip_roll_link>,
+            ]
+            float physxContactReport:threshold = 0
+
+            over "left_hip_pitch_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+
+                over "left_hip_roll_link" (
+                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                )
+                {
+                    float physxContactReport:threshold = 0
+
+                    over "left_hip_yaw_link" (
+                        prepend apiSchemas = ["PhysxContactReportAPI"]
+                    )
+                    {
+                        float physxContactReport:threshold = 0
+
+                        over "left_knee_link" (
+                            prepend apiSchemas = ["PhysxContactReportAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            prepend rel physics:filteredPairs = </Robot/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_ankle_pitch_link/left_ankle_roll_link>
+                            float physxContactReport:threshold = 0
+
+                            over "left_ankle_pitch_link" (
+                                prepend apiSchemas = ["PhysxContactReportAPI"]
+                            )
+                            {
+                                float physxContactReport:threshold = 0
+
+                                over "left_ankle_roll_link" (
+                                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                                )
+                                {
+                                    float physxContactReport:threshold = 0
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "right_hip_pitch_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI"]
+            )
+            {
+                float physxContactReport:threshold = 0
+
+                over "right_hip_roll_link" (
+                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                )
+                {
+                    float physxContactReport:threshold = 0
+
+                    over "right_hip_yaw_link" (
+                        prepend apiSchemas = ["PhysxContactReportAPI"]
+                    )
+                    {
+                        float physxContactReport:threshold = 0
+
+                        over "right_knee_link" (
+                            prepend apiSchemas = ["PhysxContactReportAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            prepend rel physics:filteredPairs = </Robot/Geometry/pelvis/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_ankle_pitch_link/right_ankle_roll_link>
+                            float physxContactReport:threshold = 0
+
+                            over "right_ankle_pitch_link" (
+                                prepend apiSchemas = ["PhysxContactReportAPI"]
+                            )
+                            {
+                                float physxContactReport:threshold = 0
+
+                                over "right_ankle_roll_link" (
+                                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                                )
+                                {
+                                    float physxContactReport:threshold = 0
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "waist_yaw_link" (
+                prepend apiSchemas = ["PhysxContactReportAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                prepend rel physics:filteredPairs = </Robot/Geometry/pelvis/waist_yaw_link/waist_pitch_link/torso_link>
+                float physxContactReport:threshold = 0
+
+                over "waist_pitch_link" (
+                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                )
+                {
+                    float physxContactReport:threshold = 0
+
+                    over "torso_link" (
+                        prepend apiSchemas = ["PhysxContactReportAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        prepend rel physics:filteredPairs = </Robot/Geometry/pelvis/waist_yaw_link/waist_pitch_link/torso_link/head_yaw_link/head_pitch_link>
+                        float physxContactReport:threshold = 0
+
+                        over "head_yaw_link" (
+                            prepend apiSchemas = ["PhysxContactReportAPI"]
+                        )
+                        {
+                            float physxContactReport:threshold = 0
+
+                            over "head_pitch_link" (
+                                prepend apiSchemas = ["PhysxContactReportAPI"]
+                            )
+                            {
+                                float physxContactReport:threshold = 0
+                            }
+                        }
+
+                        over "left_shoulder_pitch_link" (
+                            prepend apiSchemas = ["PhysxContactReportAPI"]
+                        )
+                        {
+                            float physxContactReport:threshold = 0
+
+                            over "left_shoulder_roll_link" (
+                                prepend apiSchemas = ["PhysxContactReportAPI"]
+                            )
+                            {
+                                float physxContactReport:threshold = 0
+
+                                over "left_shoulder_yaw_link" (
+                                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                                )
+                                {
+                                    float physxContactReport:threshold = 0
+
+                                    over "left_elbow_link" (
+                                        prepend apiSchemas = ["PhysxContactReportAPI"]
+                                    )
+                                    {
+                                        float physxContactReport:threshold = 0
+
+                                        over "left_wrist_yaw_link" (
+                                            prepend apiSchemas = ["PhysxContactReportAPI", "PhysicsFilteredPairsAPI"]
+                                        )
+                                        {
+                                            prepend rel physics:filteredPairs = </Robot/Geometry/pelvis/waist_yaw_link/waist_pitch_link/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_yaw_link/left_wrist_pitch_link/left_wrist_roll_link>
+                                            float physxContactReport:threshold = 0
+
+                                            over "left_wrist_pitch_link" (
+                                                prepend apiSchemas = ["PhysxContactReportAPI"]
+                                            )
+                                            {
+                                                float physxContactReport:threshold = 0
+
+                                                over "left_wrist_roll_link" (
+                                                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                                                )
+                                                {
+                                                    float physxContactReport:threshold = 0
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        over "right_shoulder_pitch_link" (
+                            prepend apiSchemas = ["PhysxContactReportAPI"]
+                        )
+                        {
+                            float physxContactReport:threshold = 0
+
+                            over "right_shoulder_roll_link" (
+                                prepend apiSchemas = ["PhysxContactReportAPI"]
+                            )
+                            {
+                                float physxContactReport:threshold = 0
+
+                                over "right_shoulder_yaw_link" (
+                                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                                )
+                                {
+                                    float physxContactReport:threshold = 0
+
+                                    over "right_elbow_link" (
+                                        prepend apiSchemas = ["PhysxContactReportAPI"]
+                                    )
+                                    {
+                                        float physxContactReport:threshold = 0
+
+                                        over "right_wrist_yaw_link" (
+                                            prepend apiSchemas = ["PhysxContactReportAPI", "PhysicsFilteredPairsAPI"]
+                                        )
+                                        {
+                                            prepend rel physics:filteredPairs = </Robot/Geometry/pelvis/waist_yaw_link/waist_pitch_link/torso_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_yaw_link/right_wrist_pitch_link/right_wrist_roll_link>
+                                            float physxContactReport:threshold = 0
+
+                                            over "right_wrist_pitch_link" (
+                                                prepend apiSchemas = ["PhysxContactReportAPI"]
+                                            )
+                                            {
+                                                float physxContactReport:threshold = 0
+
+                                                over "right_wrist_roll_link" (
+                                                    prepend apiSchemas = ["PhysxContactReportAPI"]
+                                                )
+                                                {
+                                                    float physxContactReport:threshold = 0
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

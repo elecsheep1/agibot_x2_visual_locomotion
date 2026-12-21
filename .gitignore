@@ -1,0 +1,61 @@
+# Isaac Lab, Hydra, RSL-RL and experiment tracking
+logs/
+outputs/
+multirun/
+.hydra/
+runs/
+wandb/
+mlruns/
+events.out.tfevents.*
+*.log
+*.ses
+/interface.json
+
+# Generated checkpoints, model exports and trajectory data
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.engine
+*.npz
+*.hdf5
+*.h5
+/checkpoints/
+/exports/
+/videos/
+/recordings/
+
+# Python packaging, tests and tools
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Local environments and credentials
+.venv/
+venv/
+.conda/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
