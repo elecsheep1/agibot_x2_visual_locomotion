@@ -319,46 +319,6 @@ class X2WatchYourStepEnvCfg(X2RoughEnvCfg):
     def __post_init__(self):
         super().__post_init__()
 
-        # X2 LOCOMOTION_DEFAULT (foundationwalk_config.yaml, 2026-12-11).
-        # The walking preset covers 29 joints. Keep both head gains from the asset.
-        actuators = self.scene.robot.actuators
-        hips = actuators["hips_knees_and_waist_yaw"]
-        hips.stiffness = {
-            ".*_hip_pitch_joint": 120.0,
-            ".*_hip_roll_joint": 100.0,
-            ".*_hip_yaw_joint": 100.0,
-            ".*_knee_joint": 150.0,
-            "waist_yaw_joint": 40.1792,
-        }
-        hips.damping = {
-            ".*_hip_pitch_joint": 5.0,
-            ".*_hip_roll_joint": 4.0,
-            ".*_hip_yaw_joint": 4.0,
-            ".*_knee_joint": 5.0,
-            "waist_yaw_joint": 2.5579,
-        }
-        for axis in ("ankle_pitch", "ankle_roll"):
-            actuators[axis].stiffness = 40.0
-            actuators[axis].damping = 2.0
-
-        actuators["waist_pitch_roll"].stiffness = 200.0
-        actuators["waist_pitch_roll"].damping = 2.0
-        actuators["shoulder_pitch_roll"].stiffness = 50.0
-        actuators["shoulder_pitch_roll"].damping = 3.0
-        arm = actuators["shoulder_yaw_elbows_and_wrist_yaw"]
-        arm.stiffness = {
-            ".*_shoulder_yaw_joint": 50.0,
-            ".*_elbow_joint": 50.0,
-            ".*_wrist_yaw_joint": 20.0,
-        }
-        arm.damping = {
-            ".*_shoulder_yaw_joint": 3.0,
-            ".*_elbow_joint": 3.0,
-            ".*_wrist_yaw_joint": 2.0,
-        }
-        actuators["wrist_pitch_roll"].stiffness = 20.0
-        actuators["wrist_pitch_roll"].damping = 2.0
-
         # -- Replace the inherited external force event
         self.events.base_external_force_torque = None
 

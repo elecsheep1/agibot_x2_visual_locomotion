@@ -2,7 +2,7 @@
 
 在 **AgiBot X2 Ultra v1.4.0（旗舰焕新版）** 上复现 [Watch Your Step](https://leggedrobotics.github.io/watch-your-step/)。项目使用 Isaac Lab、PhysX 和 RSL-RL 联合训练全身行走策略与落脚点预测模型（FPM），同时保留盲走和深度相机基线，方便比较感知方式。
 
-WYS V3 使用 X2 走跑策略的 29 个关节增益，两个头部关节保持 2/0.2。复现仅更换腿部 PD 的 V2 请使用提交 `8e27d82`。复现 V1 动力学请使用提交 `96a7c87`。正式版训练请参考 [Isaac Lab 3.0 迁移说明](scripts/isaaclab3_migration/README.md)。
+所有共用 [X2 机器人配置](source/x2_visual_locomotion/x2_visual_locomotion/assets/x2_ultra_v140_cfg.py) 的任务默认使用 29 个走跑关节增益，两个头部关节保持 2/0.2。复现仅更换腿部 PD 的 V2 请使用提交 `8e27d82`。复现 V1 动力学请使用提交 `96a7c87`。正式版训练请参考 [Isaac Lab 3.0 迁移说明](scripts/isaaclab3_migration/README.md)。
 
 **当前进度**　已验证 CPU / CUDA 短程联合训练、跨设备续训、模型热更新和回放。4096 环境已完成短程 PPO 测试。完整 40000 轮训练、收敛表现和实机部署仍待验证。仓库包含机器人 USD 资产，未提供预训练权重。
 
