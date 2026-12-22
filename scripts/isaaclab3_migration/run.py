@@ -8,6 +8,7 @@ TARGETS = {
     "train": RUNNERS / "train.py",
     "play": RUNNERS / "play.py",
     "configs": CHECKS / "check_configs.py",
+    "pd": CHECKS / "check_wys_pd.py",
     "joint": CHECKS / "check_wys_joint_training.py",
     "preflight": CHECKS / "check_wys_bootstrap_preflight.py",
 }
@@ -23,7 +24,7 @@ def main():
         print(f"{len(set(paths))} project modules compiled")
         return
     if len(sys.argv) < 2 or sys.argv[1] not in TARGETS:
-        raise SystemExit("Usage: python scripts/isaaclab3_migration/run.py {train,play,configs,joint,preflight,resolve,compile} ...")
+        raise SystemExit("Usage: python scripts/isaaclab3_migration/run.py {train,play,configs,pd,joint,preflight,resolve,compile} ...")
     mode = sys.argv.pop(1)
     path = TARGETS[mode]
     sys.argv[0] = str(path)

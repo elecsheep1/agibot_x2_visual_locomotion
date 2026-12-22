@@ -319,6 +319,28 @@ class X2WatchYourStepEnvCfg(X2RoughEnvCfg):
     def __post_init__(self):
         super().__post_init__()
 
+        # X2 walk/run gains from the active-joint PACE trials (2026-12-11).
+        # Keep the original waist yaw gains in the shared hip/knee actuator.
+        actuators = self.scene.robot.actuators
+        hips = actuators["hips_knees_and_waist_yaw"]
+        hips.stiffness = {
+            ".*_hip_pitch_joint": 120.0,
+            ".*_hip_roll_joint": 100.0,
+            ".*_hip_yaw_joint": 100.0,
+            ".*_knee_joint": 150.0,
+            "waist_yaw_joint": 80.0,
+        }
+        hips.damping = {
+            ".*_hip_pitch_joint": 5.0,
+            ".*_hip_roll_joint": 4.0,
+            ".*_hip_yaw_joint": 4.0,
+            ".*_knee_joint": 5.0,
+            "waist_yaw_joint": 4.5,
+        }
+        for axis in ("ankle_pitch", "ankle_roll"):
+            actuators[axis].stiffness = 40.0
+            actuators[axis].damping = 2.0
+
         # -- Replace the inherited external force event
         self.events.base_external_force_torque = None
 

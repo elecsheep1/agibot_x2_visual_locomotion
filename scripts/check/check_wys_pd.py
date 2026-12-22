@@ -7,9 +7,9 @@ import torch
 from check_wys_rewards import WYS_TASK, launch_simulation, mdp, run
 
 LEG = {f"{side}_{kind}_joint": gains for side in ("left", "right")
-       for kind, gains in {"hip_yaw": (80.,4.5), "hip_roll": (80.,4.5),
-                           "hip_pitch": (80.,4.5), "knee": (80.,4.5),
-                           "ankle_pitch": (40.,3.), "ankle_roll": (30.,3.)}.items()}
+       for kind, gains in {"hip_yaw": (100.,4.), "hip_roll": (100.,4.),
+                           "hip_pitch": (120.,5.), "knee": (150.,5.),
+                           "ankle_pitch": (40.,2.), "ankle_roll": (40.,2.)}.items()}
 
 
 def measure(cfg, args, baseline=False):
@@ -62,6 +62,7 @@ def measure(cfg, args, baseline=False):
                 print("Leg gains OK min/max",scale.amin((0,1)).tolist(),scale.amax((0,1)).tolist())
             torch.testing.assert_close(reference, reference[:1].expand_as(reference))
             torch.testing.assert_close(reference[0,ids], initial.new_tensor([LEG[names[i]] for i in ids]))
+            torch.testing.assert_close(reference[0,names.index("waist_yaw_joint")], initial.new_tensor([80.,4.5]))
             for i in ids+[names.index("waist_yaw_joint")]:
                 print("PD",i,names[i],reference[0,i].tolist(),initial[:,i].amin(0).tolist(),initial[:,i].amax(0).tolist())
             env.reset()
