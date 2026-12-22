@@ -6,7 +6,7 @@ from rsl_rl.runners import OnPolicyRunner
 from isaaclab.utils.io import dump_yaml
 from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper
 from isaaclab_tasks.utils import launch_simulation
-from runtime import ROOT, WYS_TASK, run
+from runtime import ROOT, WYS_PLAY_FOR, run
 
 
 def train(env_cfg, agent_cfg, args):
@@ -20,7 +20,7 @@ def train(env_cfg, agent_cfg, args):
         env = gym.make(args.task, cfg=env_cfg)
         try:
             runner_cls = OnPolicyRunner
-            if args.task == WYS_TASK:
+            if args.task in WYS_PLAY_FOR:
                 from wys_runner import WYSOnPolicyRunner, attach_wys_supervisor
 
                 attach_wys_supervisor(env, agent_cfg.num_steps_per_env)

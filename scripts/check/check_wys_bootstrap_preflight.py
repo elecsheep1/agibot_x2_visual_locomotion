@@ -3,14 +3,15 @@ from copy import copy
 
 import gymnasium as gym
 import torch
-from check_wys_bootstrap import WYS_TASK, check_obs, check_wys_runner, launch_simulation, run
+from check_wys_bootstrap import check_obs, check_wys_runner, launch_simulation, run
 from check_wys_registered_rewards import WEIGHTS
+from runtime import WYS_PLAY_FOR
 from x2_visual_locomotion.tasks.manager_based.locomotion.mdp.wys.wys_observations import wys_bootstrap_footholds
 
 
 def check(cfg, agent, args):
     """Check fresh Bootstrap settings, instantiate the requested batch and inspect actual observations."""
-    assert args.task == WYS_TASK and args.checkpoint is None and not agent.resume
+    assert args.task in WYS_PLAY_FOR and args.checkpoint is None and not agent.resume
     assert args.max_iterations == 500 and agent.save_interval == 100
     assert agent.experiment_name == "x2_wys_bootstrap" and agent.logger == "tensorboard"
     assert args.num_envs == cfg.scene.num_envs and args.seed == agent.seed == cfg.seed

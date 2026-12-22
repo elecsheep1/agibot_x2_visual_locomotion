@@ -25,7 +25,9 @@ def check_obs(obs, base):
         assert torch.isfinite(obs[key]).all(), key
     torch.testing.assert_close(obs["system_state"], proprioceptive_state(base))
     for group, include_z in (("policy", True), ("critic", False)):
-        torch.testing.assert_close(obs[group][:, 74:105], base.action_manager.action.clamp(-10, 10))
+        term = base.action_manager.get_term("joint_pos")
+        feedback = term.policy_action if include_z and hasattr(term, "policy_action") else base.action_manager.action
+        torch.testing.assert_close(obs[group][:, 74:105], feedback.clamp(-10, 10))
         scan = obs[group][:, -102:]
         ref = wys_foothold_scan(base, include_z=include_z, alignment="full").clamp(-1, 1)
         assert scan.abs().max() <= 1

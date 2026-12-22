@@ -100,11 +100,18 @@ class WYSOnPolicyRunner(OnPolicyRunner):
     def learn(self, num_learning_iterations, init_at_random_ep_len=False):
         # RSL-RL initializes its writer inside learn. Share its lifetime and run directory.
         sup = self.env.unwrapped._wys_supervisor
+        term = self.env.unwrapped.action_manager.get_term("joint_pos")
+        if hasattr(term, "monitor"):
+            from x2_visual_locomotion.tasks.manager_based.locomotion.mdp.action_monitor import ActionMonitor
+
+            term.monitor = ActionMonitor(term, self.logger, sup.num_steps_per_iter, self.current_learning_iteration)
         sup.logger = self.logger
         try:
             return super().learn(num_learning_iterations, init_at_random_ep_len)
         finally:
             sup.logger = None
+            if hasattr(term, "monitor"):
+                term.monitor = None
 
     def save(self, path, infos=None):
 

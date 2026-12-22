@@ -6,6 +6,9 @@ import gymnasium as gym
 import torch
 from check_wys_rewards import WYS_TASK, launch_simulation, mdp, run
 
+from runtime import WYS_PLAY_FOR
+from check_x2_pd_profiles import EXPECTED as PROFILES
+
 LEG = {f"{side}_{kind}_joint": gains for side in ("left", "right")
        for kind, gains in {"hip_yaw": (100.,4.), "hip_roll": (100.,4.),
                            "hip_pitch": (120.,5.), "knee": (150.,5.),
@@ -28,7 +31,12 @@ for side in ("left", "right"):
 
 
 def measure(cfg, args, baseline=False):
-    assert args.task == WYS_TASK
+    assert args.task in WYS_PLAY_FOR
+    v4 = args.task != WYS_TASK
+    expected = EXPECTED
+    if v4:
+        expected = {prefix + kind + "_joint": gains[:2] for kind, gains in PROFILES.items()
+                    for prefix in (("",) if kind.startswith(("head_", "waist_")) else ("left_", "right_"))}
     if baseline:
         if hasattr(cfg.events, "actuator_pd_gains"):
             cfg.events.actuator_pd_gains = None
@@ -76,9 +84,9 @@ def measure(cfg, args, baseline=False):
                 assert not torch.allclose(scale[...,0],scale[...,1])
                 print("Leg gains OK min/max",scale.amin((0,1)).tolist(),scale.amax((0,1)).tolist())
             torch.testing.assert_close(reference, reference[:1].expand_as(reference))
-            assert set(names) == EXPECTED.keys()
-            torch.testing.assert_close(reference[0], initial.new_tensor([EXPECTED[n] for n in names]))
-            print("Verified 29 walking joints and 2 unchanged head joints")
+            assert set(names) == expected.keys()
+            torch.testing.assert_close(reference[0], initial.new_tensor([expected[n] for n in names]))
+            print("Verified nominal PD", args.task)
             for i in ids+[names.index("waist_yaw_joint")]:
                 print("PD",i,names[i],reference[0,i].tolist(),initial[:,i].amin(0).tolist(),initial[:,i].amax(0).tolist())
             env.reset()
@@ -91,7 +99,7 @@ def measure(cfg, args, baseline=False):
                 assert torch.isfinite(r).all() and not done.any()
                 torch.testing.assert_close(timeout, (torch.arange(20,device=timeout.device)%2==0) & (step==2))
                 torch.testing.assert_close(read(), initial)
-            path = Path("logs/wys_pd") / ("nominal.csv" if baseline else "randomized.csv")
+            path = Path("logs/wys_pd/v4" if v4 else "logs/wys_pd") / ("nominal.csv" if baseline else "randomized.csv")
             path.parent.mkdir(exist_ok=True,parents=True)
             with path.open("w",newline="") as out:
                 writer = csv.writer(out)

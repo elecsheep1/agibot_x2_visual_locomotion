@@ -15,7 +15,7 @@ from isaaclab_tasks.utils import launch_simulation
 from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rsl_rl"))
-from runtime import ROOT, WYS_TASK, run
+from runtime import ROOT, WYS_PLAY_FOR, run
 import wys_runner
 from x2_visual_locomotion.tasks.manager_based.locomotion.wys_foot_pred import inference, supervisor
 from x2_visual_locomotion.tasks.manager_based.locomotion.mdp.wys import wys_observations as obs_fn
@@ -26,7 +26,7 @@ FITS = [56, 128]
 
 def check(cfg, agent, args):
     """Run a fresh short WYS training acceptance, never resume a production run."""
-    assert args.task == WYS_TASK and not args.checkpoint
+    assert args.task in WYS_PLAY_FOR and not args.checkpoint
     assert agent.num_steps_per_env == ROLLOUT
     cfg.scene.num_envs = args.num_envs or N
     agent.save_interval = 1
@@ -109,6 +109,13 @@ def audit(raw, cfg, agent, out):
         if k in (35, 105):
             base.episode_length_buf[::3] = base.max_episode_length - 1
         obs, rewards, dones, extras = step_fn(actions)
+        term = base.action_manager.get_term("joint_pos")
+        if hasattr(term, "policy_velocity"):
+            torch.testing.assert_close(obs["policy"][:, 74:105], term.policy_action.clamp(-10, 10))
+            assert (obs["policy"][:, 43:74] - term.policy_velocity*.05).abs().max() < .0751
+            torch.testing.assert_close(obs["critic"][:, 74:105], base.action_manager.action.clamp(-10, 10))
+            torch.testing.assert_close(obs["system_state"][:, 43:74], term._velocity_rel())
+            assert torch.equal(~term._has_previous[:, 0], dones.reshape(-1).bool())
         assert torch.equal(obs["system_reset"][:, 0].bool(), dones.reshape(-1).bool())
         done_history.append(dones.reshape(-1).bool().cpu().clone())
         assert base._sim_step_counter == step0 + k * cfg.decimation and sup.step_count == k
@@ -166,6 +173,14 @@ def audit(raw, cfg, agent, out):
     elapsed = time.perf_counter() - started
     runner.logger.writer.flush()
     tb = EventAccumulator(str(out)).Reload()
+    if hasattr(cfg.actions.joint_pos, "torque_fraction"):
+        tags = [t for t in tb.Tags()["scalars"] if t.startswith(("Limiter/", "Action/", "Torque/"))]
+        assert len(tags) == 16, tags
+        for tag in tags:
+            series = tb.Scalars(tag)
+            assert [pt.step for pt in series] == list(range(ITERS)), tag
+            assert all(math.isfinite(pt.value) for pt in series)
+        print("V4 TensorBoard diagnostics OK", tags)
     for metric in ("train_huber", "val_huber", "excluded_transitions", "samples", "mean_radius_m", "max_abs_xy_m"):
         series = tb.Scalars("FPM/" + metric)
         assert all(math.isfinite(pt.value) for pt in series)

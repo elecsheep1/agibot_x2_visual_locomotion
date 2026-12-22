@@ -11,7 +11,7 @@ from isaaclab_tasks.utils.hydra import hydra_task_config
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "source/x2_visual_locomotion"))
 from x2_visual_locomotion import CREF_TASK, TASK
-from x2_visual_locomotion.tasks.manager_based.locomotion.config.x2 import WYS_PLAY_TASK, WYS_TASK
+from x2_visual_locomotion.tasks.manager_based.locomotion.config.x2 import WYS_PLAY_FOR, WYS_PLAY_TASK, WYS_TASK
 
 
 def run(main, *, training):
@@ -28,10 +28,10 @@ def run(main, *, training):
     args, overrides = setup_preset_cli(parser)
     if args.task == CREF_TASK:
         parser.error("CReF is configuration-only until the actor and PPO integration are implemented.")
-    if training and args.task == WYS_PLAY_TASK:
-        parser.error(f"Use {WYS_TASK} for training.")
-    if not training and args.task == WYS_TASK:
-        args.task = WYS_PLAY_TASK
+    if training and args.task in WYS_PLAY_FOR.values():
+        parser.error("Select the matching WYS training task instead of a Play task.")
+    if not training:
+        args.task = WYS_PLAY_FOR.get(args.task, args.task)
     sys.argv = [sys.argv[0], *overrides]
 
     @hydra_task_config(args.task, "rsl_rl_cfg_entry_point")
@@ -46,7 +46,7 @@ def run(main, *, training):
         agent_cfg.device = env_cfg.sim.device
         agent_cfg = handle_deprecated_rsl_rl_cfg(agent_cfg, version("rsl-rl-lib"))
         # Restore the supervisor settings before creating the vector wrapper.
-        if args.task in (WYS_TASK, WYS_PLAY_TASK):
+        if args.task in WYS_PLAY_FOR or args.task in WYS_PLAY_FOR.values():
             from wys_runner import prepare_wys_resume
 
             prepare_wys_resume(env_cfg, agent_cfg, args.checkpoint, training=training)

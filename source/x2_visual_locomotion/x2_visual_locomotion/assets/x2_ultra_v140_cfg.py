@@ -201,3 +201,42 @@ X2_ULTRA_V140_CFG = ArticulationCfg(
         ),
     },
 )
+
+
+# ============================================================
+# X2 Ultra V1 original PD gains
+# ============================================================
+
+V1_PD = {
+    # Hip, knee and waist yaw
+    "hips_knees_and_waist_yaw": (80.0, 4.5),
+
+    # Ankle
+    "ankle_pitch": (40.0, 3.0),
+    "ankle_roll": (30.0, 3.0),
+
+    # Waist
+    "waist_pitch_roll": (60.0, 4.5),
+
+    # Shoulder
+    "shoulder_pitch_roll": (30.0, 1.5),
+
+    # Shoulder yaw, elbow and wrist yaw
+    "shoulder_yaw_elbows_and_wrist_yaw": (20.0, 1.5),
+
+    # Wrist
+    "wrist_pitch_roll": (5.0, 0.45),
+
+    # Head
+    "head": (2.0, 0.2),
+}
+
+# -- Independent robot configuration with original PD gains
+X2_ULTRA_V140_V1_PD_CFG = X2_ULTRA_V140_CFG.copy()
+
+# -- Apply original stiffness and damping
+for group, (kp, kd) in V1_PD.items():
+    actuator = X2_ULTRA_V140_V1_PD_CFG.actuators[group]
+
+    actuator.stiffness = kp
+    actuator.damping = kd

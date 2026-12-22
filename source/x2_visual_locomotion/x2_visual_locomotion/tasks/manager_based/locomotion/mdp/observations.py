@@ -210,3 +210,13 @@ class X2VisualObservationsCfg(X2BlindObservationsCfg):
 
 
 
+
+
+def policy_joint_velocity(env):
+    """Read the position action's relative joint velocity without advancing history."""
+    return env.action_manager.get_term("joint_pos").policy_velocity
+
+
+def policy_last_action(env):
+    """Read the normalized position intent before torque projection."""
+    return env.action_manager.get_term("joint_pos").policy_action

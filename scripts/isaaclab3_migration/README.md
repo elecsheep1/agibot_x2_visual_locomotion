@@ -11,7 +11,20 @@ python scripts/isaaclab3_migration/run.py joint --device cuda:0 --viz none --num
 
 默认选用 X2-WatchYourStep-v0 和 physics=isaacsim_physx。正式版的 physics=physx 是自动选择后端的预设。使用明确的 Kit PhysX 预设可以沿用原有传感器和外力逻辑。joint 会缩短采集周期并执行 6 轮 PPO、2 次 FPM 拟合。该检查的权重只用于验收。
 
-## 正式训练
+## V4 独立实验
+
+显式选择 `X2-WatchYourStep-V4-v0`。对应回放任务为 `X2-WatchYourStep-V4-Play-v0`，使用 play 命令时可自动映射。原任务仍使用 V3 配置。V4 使用 V1 的 31 关节 PD 和原有腿部增益随机化，默认日志目录为 `logs/rsl_rl/x2_wys_v4`，每 500 轮保存一次。训练与回放应使用同一任务版本。
+
+```bash
+python scripts/isaaclab3_migration/run.py joint --task X2-WatchYourStep-V4-v0 --device cpu --viz none --seed 42
+python scripts/isaaclab3_migration/run.py train --task X2-WatchYourStep-V4-v0 --device cuda:0 --viz none --num_envs 4096 --max_iterations 40000 --seed 42 agent.logger=tensorboard
+```
+
+Actor 使用最近两个控制帧的相对关节速度和归一化 Intent。Intent 是位置及目标速度限制后的目标，随后投影到 PD 力矩允许的范围。目标速度与力矩比例均为 0.98。区间无交集时优先满足位置及目标速度约束。Critic 和 FPM 保留原输入。
+
+TensorBoard 中 `Action/` 使用 50 Hz 下 10 帧窗口的奇偶均值差，排除跨 Reset 窗口。该统计量可用于筛查交替波动，其他频率也可能贡献。原始动作单位为策略输出，意图和发送目标用 rad，关节速度用 rad/s。`Limiter/` 记录裁剪、冲突比例及目标修正量。`Torque/` 统计每次 apply_actions 入口估算的 PD 需求与模型力矩上限之比，saturation_rate 表示需求达到或超过上限的样本比例。隐式驱动求解后的实际力矩和硬件实测力矩需要单独验证。
+
+## V3 正式训练
 
 WYS 训练和 PLAY 默认采用 X2 走跑策略的 29 个关节增益，两个头部关节保持 2/0.2。训练保留 ±5% 的腿部 PD 随机化。V3 请从头训练。仅更换腿部 PD 的 V2 对应提交 8e27d82。回放或续训 V1 时若需保留原动力学，使用 96a7c87 版本。
 

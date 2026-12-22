@@ -8,7 +8,7 @@ from pathlib import Path
 from isaaclab_tasks.utils import load_cfg_from_registry
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "source/x2_visual_locomotion"))
-from x2_visual_locomotion.tasks.manager_based.locomotion.config.x2 import CREF_TASK, TASK, TASKS, WYS_PLAY_TASK, WYS_TASK
+from x2_visual_locomotion.tasks.manager_based.locomotion.config.x2 import CREF_TASK, TASK, TASKS, WYS_PLAY_FOR, WYS_V4_TASK, WYS_V4_PLAY_TASK
 
 for task in TASKS:
     cfg = load_cfg_from_registry(task, "env_cfg_entry_point")
@@ -19,8 +19,15 @@ for task in TASKS:
     agent.actor.validate()
     agent.critic.validate()
     agent.algorithm.validate()
-    if task == WYS_PLAY_TASK:
-        check_wys_runner(agent)
+    v4 = task in (WYS_V4_TASK, WYS_V4_PLAY_TASK)
+    if v4:
+        from x2_visual_locomotion.tasks.manager_based.locomotion.mdp.observations import policy_last_action, policy_joint_velocity
+        assert cfg.actions.joint_pos.torque_fraction == cfg.actions.joint_pos.target_velocity_fraction == .98
+        assert cfg.scene.robot.actuators["waist_pitch_roll"].stiffness == 60.
+        assert cfg.observations.policy.joint_vel.func is policy_joint_velocity
+        assert cfg.observations.policy.actions.func is policy_last_action
+    if task in WYS_PLAY_FOR.values():
+        check_wys_runner(agent, v4=v4)
         assert cfg.scene.num_envs == 32 and cfg.episode_length_s == 40.0
         assert not cfg.wys_fpm_train and not cfg.observations.policy.enable_corruption
         assert cfg.scene.terrain.max_init_terrain_level is None
@@ -34,8 +41,8 @@ for task in TASKS:
         assert cmd.rel_heading_envs == cmd.heading_control_stiffness == 0.
         print(task, "OK")
         continue
-    if task == WYS_TASK:
-        check_wys_runner(agent)
+    if task in WYS_PLAY_FOR:
+        check_wys_runner(agent, v4=v4)
         from x2_visual_locomotion.tasks.manager_based.locomotion.config.x2.agents.rsl_rl_ppo_cfg import X2RoughRunnerCfg
         assert X2RoughRunnerCfg().algorithm.entropy_coef == .008
     else:
@@ -49,10 +56,10 @@ for task in TASKS:
     policy = cfg.observations.policy
     assert getattr(policy, "height_scan", None) is None
     for group in (policy, cfg.observations.critic):
-        assert (getattr(group, "foothold_scan", None) is not None) == (task == WYS_TASK), task
+        assert (getattr(group, "foothold_scan", None) is not None) == (task in WYS_PLAY_FOR), task
     drift = getattr(cfg.events, "wys_drift", None)
-    assert (drift is not None) == (task == WYS_TASK), task
-    if task == WYS_TASK:
+    assert (drift is not None) == (task in WYS_PLAY_FOR), task
+    if task in WYS_PLAY_FOR:
         from x2_visual_locomotion.tasks.manager_based.locomotion.mdp.wys.wys_events import reset_wys_drift
         from x2_visual_locomotion.tasks.manager_based.locomotion.mdp.wys.wys_observations import wys_foothold_scan
         for group, z in ((policy, True), (cfg.observations.critic, False)):
@@ -81,7 +88,8 @@ for task in TASKS:
             assert term.noise is None, name
         for group in (policy, critic):
             term = group.actions
-            assert term.func is mdp.last_action and term.clip == (-10., 10.)
+            assert term.func is (policy_last_action if v4 and group is policy else mdp.last_action)
+            assert term.clip == (-10., 10.)
             assert term.noise is None and term.scale in (None, 1.)
         assert policy.base_lin_vel is not None
         assert policy.base_ang_vel.scale == 0.2
@@ -94,7 +102,7 @@ for task in TASKS:
     assert (cfg.scene.height_scanner is None) == flat
     assert (cfg.observations.critic.height_scan is None) == flat
     assert (cfg.curriculum.terrain_levels is None) == flat
-    if task == WYS_TASK:
+    if task in WYS_PLAY_FOR:
         for name in ("physics_material", "add_base_mass", "base_com", "default_joint_pos_offset",
                      "actuator_pd_gains", "joint_friction"):
             assert getattr(cfg.events, name).mode == "startup", name

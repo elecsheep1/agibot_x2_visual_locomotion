@@ -4,7 +4,7 @@ import torch
 from rsl_rl.runners import OnPolicyRunner
 from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper
 from isaaclab_tasks.utils import launch_simulation
-from runtime import WYS_PLAY_TASK, WYS_TASK, run
+from runtime import WYS_PLAY_FOR, run
 
 
 def play(env_cfg, agent_cfg, args):
@@ -13,7 +13,7 @@ def play(env_cfg, agent_cfg, args):
     with launch_simulation(env_cfg, args):
         env = gym.make(args.task, cfg=env_cfg)
         try:
-            if args.task in (WYS_TASK, WYS_PLAY_TASK):
+            if args.task in WYS_PLAY_FOR.values():
                 from wys_runner import attach_wys_supervisor
 
                 attach_wys_supervisor(env, agent_cfg.num_steps_per_env)

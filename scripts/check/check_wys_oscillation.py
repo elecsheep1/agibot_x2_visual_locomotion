@@ -10,7 +10,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rsl_rl"))
 import play
-from runtime import run, WYS_PLAY_TASK
+from runtime import run, WYS_PLAY_FOR, WYS_PLAY_TASK
 
 
 # Active joints from x2_pace_fullbody_data_20261211 train and validation manifests.
@@ -87,7 +87,7 @@ def set_pd(cfg, profile):
 
 
 def check(cfg, agent, args):
-    assert args.task == WYS_PLAY_TASK and cfg.wys_resume_model
+    assert args.task in WYS_PLAY_FOR.values() and cfg.wys_resume_model
     assert args.num_envs % 6 == 0 and args.steps >= 250
     profile = os.getenv("WYS_PD", "")
     expected = set_pd(cfg, profile) if profile else None
@@ -151,7 +151,8 @@ def check(cfg, agent, args):
             assert len(frames) == args.steps * cfg.decimation
             assert torch.allclose(term.vel_command_b[~torch.stack(dones).bool().any(0)],
                                   torch.tensor(commands, device=base.device)[cols][~torch.stack(dones).bool().any(0)])
-            out = args.checkpoint.with_suffix((f".{profile}" if profile else ".v3") + (".side.npz" if lateral else ".joints.npz"))
+            label = profile or ("v3" if args.task == WYS_PLAY_TASK else "v4")
+            out = args.checkpoint.with_suffix(f".{label}" + (".side.npz" if lateral else ".joints.npz"))
             np.savez_compressed(out, motion=torch.stack(motion).numpy(), data=torch.stack(frames).numpy(), done=torch.stack(dones).numpy(),
                                 contact=torch.stack(contacts).numpy(), names=robot.joint_names,
                                 cols=cols.cpu().numpy(), dt=cfg.sim.dt, decimation=cfg.decimation)

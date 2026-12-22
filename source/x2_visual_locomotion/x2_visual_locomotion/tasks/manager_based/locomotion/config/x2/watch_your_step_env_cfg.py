@@ -371,3 +371,34 @@ class X2WatchYourStepPlayEnvCfg(X2WatchYourStepEnvCfg):
         cmd.heading_command = False
         cmd.rel_heading_envs = 0.0
         cmd.heading_control_stiffness = 0.0
+
+
+def _configure_v4(cfg):
+    """Use the same action and actor contracts for training and playback."""
+    from x2_visual_locomotion.assets.x2_ultra_v140_cfg import X2_ULTRA_V140_V1_PD_CFG
+    from ...mdp.actions_cfg import LimitedJointPositionActionCfg
+    from ...mdp.observations import policy_joint_velocity, policy_last_action
+
+    cfg.scene.robot = X2_ULTRA_V140_V1_PD_CFG.replace(prim_path=cfg.scene.robot.prim_path)
+    cfg.actions.joint_pos = LimitedJointPositionActionCfg(
+        asset_name="robot", joint_names=[".*"], scale=0.25, use_default_offset=True,
+        average_joint_velocity=True, average_last_action=True,
+        target_velocity_fraction=0.98, torque_fraction=0.98,
+        track_frequency=True, track_substep_torque=True,
+    )
+    cfg.observations.policy.joint_vel.func = policy_joint_velocity
+    cfg.observations.policy.actions.func = policy_last_action
+
+
+@configclass
+class X2WatchYourStepV4EnvCfg(X2WatchYourStepEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _configure_v4(self)
+
+
+@configclass
+class X2WatchYourStepV4PlayEnvCfg(X2WatchYourStepPlayEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        _configure_v4(self)

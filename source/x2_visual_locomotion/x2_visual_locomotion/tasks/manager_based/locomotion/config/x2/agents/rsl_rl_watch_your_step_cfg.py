@@ -28,3 +28,9 @@ class X2WatchYourStepRunnerCfg(X2RoughRunnerCfg):
             use_mirror_loss=False,
             data_augmentation_func=wys_symmetry_augmentation,
         )
+
+
+@configclass
+class X2WatchYourStepV4RunnerCfg(X2WatchYourStepRunnerCfg):
+    experiment_name = "x2_wys_v4"
+    save_interval = 500
