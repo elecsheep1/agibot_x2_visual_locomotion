@@ -13,7 +13,7 @@ python scripts/isaaclab3_migration/run.py joint --device cuda:0 --viz none --num
 
 ## 正式训练
 
-WYS 训练和 PLAY 默认采用 X2 走跑测试的 12 个腿部关节增益，腰部及上身保持 V1。训练保留 ±5% 的腿部 PD 随机化。V2 请从头训练。回放或续训 V1 时若需保留原动力学，使用 96a7c87 版本。
+WYS 训练和 PLAY 默认采用 X2 走跑策略的 29 个关节增益，两个头部关节保持 2/0.2。训练保留 ±5% 的腿部 PD 随机化。V3 请从头训练。仅更换腿部 PD 的 V2 对应提交 8e27d82。回放或续训 V1 时若需保留原动力学，使用 96a7c87 版本。
 
 可运行 `python scripts/isaaclab3_migration/run.py pd --device cpu --viz none --seed 42` 检查 PhysX 增益及重置。
 
@@ -21,10 +21,10 @@ WYS 训练和 PLAY 默认采用 X2 走跑测试的 12 个腿部关节增益，�
 python scripts/isaaclab3_migration/run.py train \
     --task X2-WatchYourStep-v0 --device cuda:0 --viz none \
     --num_envs 4096 --max_iterations 40000 --seed 42 \
-    agent.logger=tensorboard agent.experiment_name=x2_wys_v2_walk_pd agent.save_interval=500
+    agent.logger=tensorboard agent.experiment_name=x2_wys_v3_walk29 agent.save_interval=500
 ```
 
-续训时增加 --checkpoint 并指定可信的 model_*.pt 文件。--max_iterations 是追加轮数。TensorBoard 日志位于 logs/rsl_rl/x2_wys_v2_walk_pd/。同时保留关联的 foot_model_*.pt 文件。
+续训时增加 --checkpoint 并指定可信的 model_*.pt 文件。--max_iterations 是追加轮数。TensorBoard 日志位于 logs/rsl_rl/x2_wys_v3_walk29/。同时保留关联的 foot_model_*.pt 文件。
 
 ```bash
 python scripts/isaaclab3_migration/run.py play \
@@ -53,11 +53,11 @@ python scripts/isaaclab3_migration/run.py play \
 ```bash
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 mkdir -p logs
-log="logs/x2_wys_v2_walk_pd_$(date +%Y%m%d_%H%M%S).log"
+log="logs/x2_wys_v3_walk29_$(date +%Y%m%d_%H%M%S).log"
 nohup python -u scripts/isaaclab3_migration/run.py train \
     --task X2-WatchYourStep-v0 --device cuda:0 --viz none \
     --num_envs 4096 --max_iterations 40000 --seed 42 \
-    agent.logger=tensorboard agent.experiment_name=x2_wys_v2_walk_pd agent.save_interval=500 \
+    agent.logger=tensorboard agent.experiment_name=x2_wys_v3_walk29 agent.save_interval=500 \
     > "$log" 2>&1 < /dev/null &
 echo "PID=$! LOG=$log"
 tail -f "$log"

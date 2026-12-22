@@ -12,6 +12,21 @@ LEG = {f"{side}_{kind}_joint": gains for side in ("left", "right")
                            "ankle_pitch": (40.,2.), "ankle_roll": (40.,2.)}.items()}
 
 
+EXPECTED = {
+    **LEG,
+    "waist_yaw_joint": (40.1792, 2.5579),
+    "waist_pitch_joint": (200., 2.),
+    "waist_roll_joint": (200., 2.),
+    "head_pitch_joint": (2., .2),
+    "head_yaw_joint": (2., .2),
+}
+for side in ("left", "right"):
+    for joint in ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow"):
+        EXPECTED[f"{side}_{joint}_joint"] = (50., 3.)
+    for axis in ("pitch", "roll", "yaw"):
+        EXPECTED[f"{side}_wrist_{axis}_joint"] = (20., 2.)
+
+
 def measure(cfg, args, baseline=False):
     assert args.task == WYS_TASK
     if baseline:
@@ -61,8 +76,9 @@ def measure(cfg, args, baseline=False):
                 assert not torch.allclose(scale[...,0],scale[...,1])
                 print("Leg gains OK min/max",scale.amin((0,1)).tolist(),scale.amax((0,1)).tolist())
             torch.testing.assert_close(reference, reference[:1].expand_as(reference))
-            torch.testing.assert_close(reference[0,ids], initial.new_tensor([LEG[names[i]] for i in ids]))
-            torch.testing.assert_close(reference[0,names.index("waist_yaw_joint")], initial.new_tensor([80.,4.5]))
+            assert set(names) == EXPECTED.keys()
+            torch.testing.assert_close(reference[0], initial.new_tensor([EXPECTED[n] for n in names]))
+            print("Verified 29 walking joints and 2 unchanged head joints")
             for i in ids+[names.index("waist_yaw_joint")]:
                 print("PD",i,names[i],reference[0,i].tolist(),initial[:,i].amin(0).tolist(),initial[:,i].amax(0).tolist())
             env.reset()
@@ -73,7 +89,7 @@ def measure(cfg, args, baseline=False):
                 a = .1*torch.sin(torch.arange(31,device=env.device)+step)
                 _, r, done, timeout, _ = env.step(a.repeat(20,1))
                 assert torch.isfinite(r).all() and not done.any()
-                torch.testing.assert_close(timeout, (torch.arange(20)%2==0) & (step==2))
+                torch.testing.assert_close(timeout, (torch.arange(20,device=timeout.device)%2==0) & (step==2))
                 torch.testing.assert_close(read(), initial)
             path = Path("logs/wys_pd") / ("nominal.csv" if baseline else "randomized.csv")
             path.parent.mkdir(exist_ok=True,parents=True)

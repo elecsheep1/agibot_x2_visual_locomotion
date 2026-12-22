@@ -2,7 +2,7 @@
 
 在 **AgiBot X2 Ultra v1.4.0（旗舰焕新版）** 上复现 [Watch Your Step](https://leggedrobotics.github.io/watch-your-step/)。项目使用 Isaac Lab、PhysX 和 RSL-RL 联合训练全身行走策略与落脚点预测模型（FPM），同时保留盲走和深度相机基线，方便比较感知方式。
 
-WYS V2 使用 X2 走跑测试的双腿 PD，保留 V1 腰部与上身增益。复现 V1 动力学请使用提交 `96a7c87`。正式版训练请参考 [Isaac Lab 3.0 迁移说明](scripts/isaaclab3_migration/README.md)。
+WYS V3 使用 X2 走跑策略的 29 个关节增益，两个头部关节保持 2/0.2。复现仅更换腿部 PD 的 V2 请使用提交 `8e27d82`。复现 V1 动力学请使用提交 `96a7c87`。正式版训练请参考 [Isaac Lab 3.0 迁移说明](scripts/isaaclab3_migration/README.md)。
 
 **当前进度**　已验证 CPU / CUDA 短程联合训练、跨设备续训、模型热更新和回放。4096 环境已完成短程 PPO 测试。完整 40000 轮训练、收敛表现和实机部署仍待验证。仓库包含机器人 USD 资产，未提供预训练权重。
 
@@ -57,7 +57,7 @@ python scripts/rsl_rl/train.py \
     --task X2-WatchYourStep-v0 --device cuda:0 --viz none \
     --num_envs 4096 --max_iterations 40000 --seed 42 \
     physics=physx agent.logger=tensorboard \
-    agent.experiment_name=x2_wys_v2_walk_pd agent.save_interval=500
+    agent.experiment_name=x2_wys_v3_walk29 agent.save_interval=500
 ```
 
 默认每轮采集 24 个控制步，前 500 轮使用固定落脚点。随后采集约 50 万条观测，拟合 FPM 后自动切换到模型预测，之后每 500 轮重新拟合。4096 环境首次拟合在第 12123 个控制步触发。默认调度至少需要 42 个环境才能在两次拟合之间容纳采集窗口。小规模功能验证请使用上面的联合测试脚本。
@@ -65,7 +65,7 @@ python scripts/rsl_rl/train.py \
 ### 日志与模型
 
 ```bash
-tensorboard --logdir logs/rsl_rl/x2_wys_v2_walk_pd --port 6007
+tensorboard --logdir logs/rsl_rl/x2_wys_v3_walk29 --port 6007
 ```
 
 | 输出 | 内容 |
@@ -82,7 +82,7 @@ tensorboard --logdir logs/rsl_rl/x2_wys_v2_walk_pd --port 6007
 将下面的路径替换为实际生成的可信 Checkpoint。PPO 与 FPM 的编号可能不同。迁移时需要保留关联文件的相对位置，尤其是续训目录引用了上一次训练的 FPM 时。
 
 ```bash
-CKPT="logs/rsl_rl/x2_wys_v2_walk_pd/替换为运行目录/model_1000.pt"
+CKPT="logs/rsl_rl/x2_wys_v3_walk29/替换为运行目录/model_1000.pt"
 
 python scripts/rsl_rl/play.py \
     --task X2-WatchYourStep-Play-v0 --checkpoint "$CKPT" \
@@ -97,7 +97,7 @@ python scripts/rsl_rl/play.py \
 python scripts/rsl_rl/train.py \
     --task X2-WatchYourStep-v0 --checkpoint "$CKPT" \
     --device cuda:0 --viz none --num_envs 4096 --max_iterations 1000 \
-    physics=physx agent.experiment_name=x2_wys_v2_walk_pd agent.save_interval=500
+    physics=physx agent.experiment_name=x2_wys_v3_walk29 agent.save_interval=500
 ```
 
 ## 观测和调度

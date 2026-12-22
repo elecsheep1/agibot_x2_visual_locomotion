@@ -51,7 +51,7 @@ WALK_PD = {
 
 
 def set_pd(cfg, profile):
-    assert profile in ("full", "legs", "ankles", "baseline")
+    assert profile in ("walk29", "full", "legs", "ankles", "baseline")
     expected = {}
     for actuator in cfg.scene.robot.actuators.values():
         names = [k for k in WALK_PD if any(re.fullmatch(p, k) for p in actuator.joint_names_expr)]
@@ -62,9 +62,23 @@ def set_pd(cfg, profile):
             elif "_hip_" in k or "_knee_" in k or k == "waist_yaw_joint":
                 original = (80., 4.5)
             else:
-                original = (actuator.stiffness, actuator.damping)
-            use = profile == "full" or (profile != "baseline" and "_ankle_" in k) or (
-                profile == "legs" and ("_hip_" in k or "_knee_" in k))
+                if k.startswith("waist_"):
+                    original = (60., 4.5)
+                elif k.startswith("head_"):
+                    original = (2., .2)
+                elif "_shoulder_pitch_" in k or "_shoulder_roll_" in k:
+                    original = (30., 1.5)
+                elif "_wrist_pitch_" in k or "_wrist_roll_" in k:
+                    original = (5., .45)
+                else:
+                    original = (20., 1.5)
+            # The two PACE head hold gains are not part of LOCOMOTION_DEFAULT.
+            use = (
+                profile == "full"
+                or (profile == "walk29" and not k.startswith("head_"))
+                or (profile in ("legs", "ankles") and "_ankle_" in k)
+                or (profile == "legs" and ("_hip_" in k or "_knee_" in k))
+            )
             expected[k] = WALK_PD[k] if use else original
         actuator.stiffness = {k: expected[k][0] for k in names}
         actuator.damping = {k: expected[k][1] for k in names}
@@ -137,7 +151,7 @@ def check(cfg, agent, args):
             assert len(frames) == args.steps * cfg.decimation
             assert torch.allclose(term.vel_command_b[~torch.stack(dones).bool().any(0)],
                                   torch.tensor(commands, device=base.device)[cols][~torch.stack(dones).bool().any(0)])
-            out = args.checkpoint.with_suffix((f".{profile}" if profile else ".v2") + (".side.npz" if lateral else ".joints.npz"))
+            out = args.checkpoint.with_suffix((f".{profile}" if profile else ".v3") + (".side.npz" if lateral else ".joints.npz"))
             np.savez_compressed(out, motion=torch.stack(motion).numpy(), data=torch.stack(frames).numpy(), done=torch.stack(dones).numpy(),
                                 contact=torch.stack(contacts).numpy(), names=robot.joint_names,
                                 cols=cols.cpu().numpy(), dt=cfg.sim.dt, decimation=cfg.decimation)
