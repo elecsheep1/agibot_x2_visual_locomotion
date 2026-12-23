@@ -32,9 +32,9 @@ for side in ("left", "right"):
 
 def measure(cfg, args, baseline=False):
     assert args.task in WYS_PLAY_FOR
-    v4 = args.task != WYS_TASK
+    original_pd = args.task != WYS_TASK
     expected = EXPECTED
-    if v4:
+    if original_pd:
         expected = {prefix + kind + "_joint": gains[:2] for kind, gains in PROFILES.items()
                     for prefix in (("",) if kind.startswith(("head_", "waist_")) else ("left_", "right_"))}
     if baseline:
@@ -99,7 +99,7 @@ def measure(cfg, args, baseline=False):
                 assert torch.isfinite(r).all() and not done.any()
                 torch.testing.assert_close(timeout, (torch.arange(20,device=timeout.device)%2==0) & (step==2))
                 torch.testing.assert_close(read(), initial)
-            path = Path("logs/wys_pd/v4" if v4 else "logs/wys_pd") / ("nominal.csv" if baseline else "randomized.csv")
+            path = (Path("logs/wys_pd") / (args.task.split("-")[-2].lower() if original_pd else "")) / ("nominal.csv" if baseline else "randomized.csv")
             path.parent.mkdir(exist_ok=True,parents=True)
             with path.open("w",newline="") as out:
                 writer = csv.writer(out)

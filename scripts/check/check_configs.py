@@ -8,7 +8,7 @@ from pathlib import Path
 from isaaclab_tasks.utils import load_cfg_from_registry
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "source/x2_visual_locomotion"))
-from x2_visual_locomotion.tasks.manager_based.locomotion.config.x2 import CREF_TASK, TASK, TASKS, WYS_PLAY_FOR, WYS_V4_TASK, WYS_V4_PLAY_TASK
+from x2_visual_locomotion.tasks.manager_based.locomotion.config.x2 import CREF_TASK, TASK, TASKS, WYS_PLAY_FOR, WYS_V4_TASK, WYS_V4_PLAY_TASK, WYS_V5_TASK, WYS_V5_PLAY_TASK
 
 for task in TASKS:
     cfg = load_cfg_from_registry(task, "env_cfg_entry_point")
@@ -20,6 +20,18 @@ for task in TASKS:
     agent.critic.validate()
     agent.algorithm.validate()
     v4 = task in (WYS_V4_TASK, WYS_V4_PLAY_TASK)
+    v5 = task in (WYS_V5_TASK, WYS_V5_PLAY_TASK)
+    if v5:
+        from isaaclab.envs import mdp
+        from x2_visual_locomotion.assets.x2_ultra_v140_cfg import V1_PD
+        action = cfg.actions.joint_pos
+        assert action.track_frequency and action.track_substep_torque and action.track_lateral
+        assert not action.average_joint_velocity and not action.average_last_action
+        assert action.torque_fraction == action.target_velocity_fraction == .98
+        assert cfg.observations.policy.joint_vel.func is mdp.joint_vel_rel
+        assert cfg.observations.policy.actions.func is mdp.last_action
+        for group, actuator in cfg.scene.robot.actuators.items():
+            assert (actuator.stiffness, actuator.damping) == V1_PD[group]
     if v4:
         from x2_visual_locomotion.tasks.manager_based.locomotion.mdp.observations import policy_last_action, policy_joint_velocity
         assert cfg.actions.joint_pos.torque_fraction == cfg.actions.joint_pos.target_velocity_fraction == .98
@@ -27,7 +39,7 @@ for task in TASKS:
         assert cfg.observations.policy.joint_vel.func is policy_joint_velocity
         assert cfg.observations.policy.actions.func is policy_last_action
     if task in WYS_PLAY_FOR.values():
-        check_wys_runner(agent, v4=v4)
+        check_wys_runner(agent, v4=v4, v5=v5)
         assert cfg.scene.num_envs == 32 and cfg.episode_length_s == 40.0
         assert not cfg.wys_fpm_train and not cfg.observations.policy.enable_corruption
         assert cfg.scene.terrain.max_init_terrain_level is None
@@ -42,7 +54,7 @@ for task in TASKS:
         print(task, "OK")
         continue
     if task in WYS_PLAY_FOR:
-        check_wys_runner(agent, v4=v4)
+        check_wys_runner(agent, v4=v4, v5=v5)
         from x2_visual_locomotion.tasks.manager_based.locomotion.config.x2.agents.rsl_rl_ppo_cfg import X2RoughRunnerCfg
         assert X2RoughRunnerCfg().algorithm.entropy_coef == .008
     else:

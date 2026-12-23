@@ -111,7 +111,8 @@ def audit(raw, cfg, agent, out):
         obs, rewards, dones, extras = step_fn(actions)
         term = base.action_manager.get_term("joint_pos")
         if hasattr(term, "policy_velocity"):
-            torch.testing.assert_close(obs["policy"][:, 74:105], term.policy_action.clamp(-10, 10))
+            feedback = term.policy_action if term.cfg.average_last_action else base.action_manager.action
+            torch.testing.assert_close(obs["policy"][:, 74:105], feedback.clamp(-10, 10))
             assert (obs["policy"][:, 43:74] - term.policy_velocity*.05).abs().max() < .0751
             torch.testing.assert_close(obs["critic"][:, 74:105], base.action_manager.action.clamp(-10, 10))
             torch.testing.assert_close(obs["system_state"][:, 43:74], term._velocity_rel())
@@ -175,12 +176,16 @@ def audit(raw, cfg, agent, out):
     tb = EventAccumulator(str(out)).Reload()
     if hasattr(cfg.actions.joint_pos, "torque_fraction"):
         tags = [t for t in tb.Tags()["scalars"] if t.startswith(("Limiter/", "Action/", "Torque/"))]
-        assert len(tags) == 16, tags
+        assert {"Action/ankle_pos_25hz_pp_rad", "Action/joint_vel_25hz_pp", "Action/raw_25hz_pp",
+                "Torque/saturation_rate", "Torque/ankle_saturation_rate", "Torque/over_98_rate",
+                "Limiter/conflict_rate"} <= set(tags)
+        if cfg.actions.joint_pos.track_lateral:
+            tags.append("Lateral/samples")
         for tag in tags:
             series = tb.Scalars(tag)
             assert [pt.step for pt in series] == list(range(ITERS)), tag
             assert all(math.isfinite(pt.value) for pt in series)
-        print("V4 TensorBoard diagnostics OK", tags)
+        print("WYS TensorBoard diagnostics OK", tags)
     for metric in ("train_huber", "val_huber", "excluded_transitions", "samples", "mean_radius_m", "max_abs_xy_m"):
         series = tb.Scalars("FPM/" + metric)
         assert all(math.isfinite(pt.value) for pt in series)

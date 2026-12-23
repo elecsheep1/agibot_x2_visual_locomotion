@@ -50,7 +50,9 @@ def check(tmp):
     old = next(runner.alg.actor.parameters()).detach().clone()
     with torch.no_grad():
         next(runner.alg.actor.parameters()).zero_()
+    runner.alg.learning_rate = 0.123
     info = runner.load(str(path), map_location="cpu")
+    assert runner.alg.learning_rate == runner.alg.optimizer.param_groups[0]["lr"] != 0.123
     assert info["other"] == 42 and runner.current_learning_iteration == 5001
     torch.testing.assert_close(next(runner.alg.actor.parameters()), old)
     print("Runner save/load: 5000 -> 5001, exact FPM beats filename, actor and infos OK")

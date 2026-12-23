@@ -1,9 +1,9 @@
 """Assertions shared by registry and Hydra integration checks."""
 
 
-def check_wys_runner(agent, *, v4=False):
-    assert agent.experiment_name == ("x2_wys_v4" if v4 else "x2_watch_your_step")
-    assert (agent.num_steps_per_env, agent.max_iterations, agent.save_interval) == (24, 40000, 500 if v4 else 5000)
+def check_wys_runner(agent, *, v4=False, v5=False):
+    assert agent.experiment_name == ("x2_wys_v5" if v5 else "x2_wys_v4" if v4 else "x2_watch_your_step")
+    assert (agent.num_steps_per_env, agent.max_iterations, agent.save_interval) == (24, 40000, 500 if v4 or v5 else 5000)
     assert agent.obs_groups == {"actor": ["policy"], "critic": ["critic"]}
     for model in (agent.actor, agent.critic):
         assert list(model.hidden_dims) == [512, 256, 128]

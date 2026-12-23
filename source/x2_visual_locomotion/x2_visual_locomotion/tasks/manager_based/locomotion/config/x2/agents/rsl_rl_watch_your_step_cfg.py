@@ -34,3 +34,9 @@ class X2WatchYourStepRunnerCfg(X2RoughRunnerCfg):
 class X2WatchYourStepV4RunnerCfg(X2WatchYourStepRunnerCfg):
     experiment_name = "x2_wys_v4"
     save_interval = 500
+
+
+@configclass
+class X2WatchYourStepV5RunnerCfg(X2WatchYourStepRunnerCfg):
+    experiment_name = "x2_wys_v5"
+    save_interval = 500

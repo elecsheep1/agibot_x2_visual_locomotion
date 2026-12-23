@@ -20,6 +20,7 @@ class LimitedJointPositionActionCfg(JointPositionActionCfg):
     torque_fraction: float = 0.98
 
     # -- Diagnostics
+    track_lateral: bool = False
     track_frequency: bool = True
     track_substep_torque: bool = True
 

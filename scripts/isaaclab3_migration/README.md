@@ -75,3 +75,27 @@ nohup python -u scripts/isaaclab3_migration/run.py train \
 echo "PID=$! LOG=$log"
 tail -f "$log"
 ```
+
+## V5 从 V1 第 14000 轮续训
+
+训练与回放使用 X2-WatchYourStep-V5-v0。保留 V1 的关节增益、原始速度和原始历史动作观测。仅在目标执行时应用硬位置、98% 目标速度和 98% PD 力矩投影。完整恢复优化器时，WYS 自适应学习率从保存的优化器学习率继续。首次重新拟合 FPM 前，请保留源目录下的 foot_model_13505.pt。恢复时跳过未完成的采集窗口。
+
+在仓库根目录激活 env_isaaclab_3_0 后，可先独立运行 8 轮短测。它会新建检查目录，并核对迭代、Actor、Critic、优化器、FPM 路径和 TensorBoard 事件。
+
+```bash
+ckpt=logs/rsl_rl/x2_wys_v1/2026-12-22_01-15-39_550185/model_14000.pt
+python scripts/isaaclab3_migration/check_v5_resume.py --checkpoint "$ckpt"
+```
+
+正式续训从编号 14001 追加 25999 轮，至编号 39999，累计 40000 轮。每 500 轮保存一次。
+
+```bash
+python scripts/isaaclab3_migration/run.py train --task X2-WatchYourStep-V5-v0 \
+    --checkpoint "$ckpt" --device cuda:0 --viz none --num_envs 4096 \
+    --max_iterations 25999 --seed 42 agent.logger=tensorboard
+tensorboard --logdir logs/rsl_rl/x2_wys_v5 --port 6007
+```
+
+- Action/ankle_pos_25hz_pp_rad 统计踝关节角度连续 10 帧奇偶均值差的绝对值，随后对踝关节和有效窗口取平均。该指标用于筛查交替变化，包含其他频率影响。
+- Lateral/ 使用平移指令稳定至少 0.5 秒、横向指令绝对值 0.15～0.35 m/s、纵向不超过 0.15 m/s、当前偏航指令绝对值不超过 0.3 rad/s 的环境帧。samples 为有效帧数。signed_vy_mps 为沿指令方向的平均速度，mae_mps 为逐帧绝对误差均值，moving_rate 为同向速度超过 0.1 m/s 的帧占比。无样本时只记录计数。这些是训练中的混合地形统计。
+- Torque/over_98_rate 记录超过 98% 的 PD 请求占比（容差 1e-5），ankle_saturation_rate 统计踝关节达到额定上限的请求占比。与全身 saturation_rate 一样，均基于物理子步入口的 PD 估算。

@@ -162,6 +162,11 @@ class WYSOnPolicyRunner(OnPolicyRunner):
             map_location,
         )
 
+        # Adaptive PPO uses a separate scalar before it writes the next optimizer LR.
+        if (load_cfg is None or load_cfg.get("optimizer")) and self.alg.schedule == "adaptive":
+            self.alg.learning_rate = self.alg.optimizer.param_groups[0]["lr"]
+            print(f"[WYS] Restored adaptive learning rate {self.alg.learning_rate:.9g}")
+
         # -- Continue from the next PPO iteration
         if load_cfg is None or load_cfg.get("iteration", False):
             self.current_learning_iteration += 1
